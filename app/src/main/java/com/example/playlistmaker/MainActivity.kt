@@ -1,8 +1,8 @@
 package com.example.playlistmaker
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
 class MainActivity : AppCompatActivity() {
@@ -14,14 +14,8 @@ class MainActivity : AppCompatActivity() {
         val btnMedia = findViewById<Button>(R.id.btn_media)
         val btnSettings = findViewById<Button>(R.id.btn_settings)
 
-        btnSearch.setOnClickListener {
-            Toast.makeText(this@MainActivity, "Нажали на кнопку Поиск", Toast.LENGTH_SHORT).show()
-        }
-        btnMedia.setOnClickListener {
-            Toast.makeText(this@MainActivity, "Нажали на кнопку Медиатека", Toast.LENGTH_SHORT).show()
-        }
-        btnSettings.setOnClickListener {
-            Toast.makeText(this@MainActivity, "Нажали на кнопку Настройки", Toast.LENGTH_SHORT).show()
-        }
+        btnSearch.setOnClickListener { startActivity(Intent(this, SearchActivity::class.java)) }
+        btnMedia.setOnClickListener { startActivity(Intent(this, MediaActivity::class.java)) }
+        btnSettings.setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
     }
 }
